@@ -1,0 +1,241 @@
+import { aicArtwork, metArtwork } from "../artwork";
+import type { DayContent } from "../types";
+
+const tate = "https://www.tate.org.uk/art/art-terms/p/post-impressionism";
+const seuratUrl = "https://www.artic.edu/artworks/27992";
+const vangoghUrl = "https://www.metmuseum.org/art/collection/search/436535";
+const cezanneUrl = "https://www.artic.edu/artworks/111436";
+const gauguinUrl = "https://www.artic.edu/artworks/16496";
+
+const day = {
+  day: 7,
+  slug: "postimpresionismo",
+  movement: "Postimpresionismo",
+  span: "desde c. 1886",
+  summary: "Cuatro caminos distintos después de la última exposición impresionista.",
+  screens: [
+    {
+      id: "contexto",
+      kicker: "Contexto",
+      title: "Un nombre de 1910 para un cambio de 1886",
+      paragraphs: [
+        "Tate usa «postimpresionismo» para los cambios del impresionismo desde cerca de 1886, año de la última exposición del grupo en París. El término lo empleó por primera vez el crítico Roger Fry en 1910, al organizar la exposición Manet and the Post-Impressionists.",
+        "Tate suele limitarlo a cuatro figuras que llevaron el impresionismo en direcciones distintas: Paul Cézanne, Paul Gauguin, Georges Seurat y Vincent van Gogh. No es un estilo único. Cada uno se quedó con una parte y soltó otra.",
+      ],
+      sourceUrls: [tate],
+    },
+    {
+      id: "rasgos",
+      kicker: "Rasgos",
+      title: "Cuatro respuestas",
+      paragraphs: [
+        "Cézanne, dice Tate, mantuvo la idea de pintar del natural, con más rigor. Se le cita: «quiero rehacer a Poussin a partir de la naturaleza». Seurat puso la luz y el color impresionistas sobre una base científica: es el neoimpresionismo, o divisionismo.",
+        "Gauguin conservó la luz y el color intensos, pero rechazó pintar del natural y volvió a meter un asunto imaginado. Van Gogh sí pintaba del natural, y llevó el color y la pincelada a una respuesta personal, emocional, al motivo y a su mundo interior.",
+      ],
+      sourceUrls: [tate],
+    },
+    {
+      id: "seurat-vangogh",
+      kicker: "Obras",
+      title: "Seurat y Van Gogh",
+      paragraphs: [
+        "Georges Seurat, Un domingo en La Grande Jatte — 1884, en el Art Institute of Chicago. La ficha fecha la pintura en 1884–1886 y el borde en 1888–1889. Es el artista al que Tate asocia el divisionismo.",
+        "Vincent van Gogh, Campo de trigo con cipreses, 1889, óleo sobre lienzo, en el Met. Van Gogh es uno de los cuatro nombres de Tate. El ensayo no describe este cuadro: la fecha y el título salen de la ficha.",
+      ],
+      imageIds: ["seurat", "vangogh"],
+      sourceUrls: [seuratUrl, vangoghUrl, tate],
+    },
+    {
+      id: "cezanne-gauguin",
+      kicker: "Obras",
+      title: "Cézanne y Gauguin",
+      paragraphs: [
+        "Paul Cezanne, El cesto de manzanas, hacia 1893, óleo sobre lienzo, en Chicago. El apellido aparece sin acento en la ficha del museo. Tate escribe las dos formas. Es un bodegón: el ensayo dice que Cézanne siguió pintando del natural.",
+        "Paul Gauguin, No te aha oe riri (Why Are You Angry?), 1896, óleo sobre yute, también en Chicago. El título en tahitiano y su traducción al inglés están en la ficha. Tate dice que Gauguin rechazó pintar del natural y reintrodujo un asunto imaginado; no comenta esta tela en concreto.",
+      ],
+      imageIds: ["cezanne", "gauguin"],
+      sourceUrls: [cezanneUrl, gauguinUrl, tate],
+    },
+  ],
+  artworks: [
+    aicArtwork({
+      id: "seurat",
+      title: "A Sunday on La Grande Jatte — 1884",
+      titleEs: "Un domingo en La Grande Jatte — 1884",
+      artist: "Georges Seurat",
+      date: "1884–86, border added 1888–89",
+      medium: "Oil on canvas",
+      credit: "Helen Birch Bartlett Memorial Collection",
+      sourcePageUrl: seuratUrl,
+      file: "day07-seurat.webp",
+      alt: "Muchas figuras en un parque junto al río, pintadas con toques pequeños de color.",
+    }),
+    metArtwork({
+      id: "vangogh",
+      title: "Wheat Field with Cypresses",
+      titleEs: "Campo de trigo con cipreses",
+      artist: "Vincent van Gogh",
+      date: "1889",
+      medium: "Oil on canvas",
+      credit: "Purchase, The Annenberg Foundation Gift, 1993",
+      sourcePageUrl: vangoghUrl,
+      file: "day07-vangogh.webp",
+      alt: "Campo de trigo, cipreses oscuros y un cielo agitado.",
+    }),
+    aicArtwork({
+      id: "cezanne",
+      title: "The Basket of Apples",
+      titleEs: "El cesto de manzanas",
+      artist: "Paul Cezanne",
+      date: "c. 1893",
+      medium: "Oil on canvas",
+      credit: "Helen Birch Bartlett Memorial Collection",
+      sourcePageUrl: cezanneUrl,
+      file: "day07-cezanne.webp",
+      alt: "Bodegón con un cesto de manzanas, una botella y un mantel.",
+    }),
+    aicArtwork({
+      id: "gauguin",
+      title: "No te aha oe riri (Why Are You Angry?)",
+      titleEs: "No te aha oe riri (¿Por qué estás enojada?)",
+      artist: "Paul Gauguin",
+      date: "1896",
+      medium: "Oil on jute canvas",
+      credit: "Mr. and Mrs. Martin A. Ryerson Collection",
+      sourcePageUrl: gauguinUrl,
+      file: "day07-gauguin.webp",
+      alt: "Varias figuras sentadas al aire libre, con vegetación detrás.",
+    }),
+  ],
+  questions: [
+    {
+      id: "d7q1",
+      prompt: "¿Desde qué año describe Tate los cambios que llama postimpresionismo?",
+      options: [
+        { id: "a", text: "Desde cerca de 1886, la última exposición del grupo" },
+        { id: "b", text: "Desde 1874, la primera exposición" },
+        { id: "c", text: "Desde 1910, y no antes" },
+        { id: "d", text: "Desde 1846" },
+      ],
+      correctOptionId: "a",
+      explanation: "Tate fecha esos cambios desde cerca de 1886, año de la última exposición impresionista.",
+      sourceUrl: tate,
+    },
+    {
+      id: "d7q2",
+      prompt: "¿Quién usó por primera vez el término, y en qué año?",
+      options: [
+        { id: "a", text: "Roger Fry, en 1910" },
+        { id: "b", text: "Louis Leroy, en 1874" },
+        { id: "c", text: "Charles Baudelaire, en 1846" },
+        { id: "d", text: "Georges Seurat, en 1884" },
+      ],
+      correctOptionId: "a",
+      explanation: "Tate dice que Roger Fry usó el término por primera vez en 1910, en Manet and the Post-Impressionists.",
+      sourceUrl: tate,
+    },
+    {
+      id: "d7q3",
+      prompt: "¿A qué cuatro artistas limita Tate, por lo general, el postimpresionismo?",
+      options: [
+        { id: "a", text: "Cézanne, Gauguin, Seurat y Van Gogh" },
+        { id: "b", text: "Monet, Renoir, Degas y Morisot" },
+        { id: "c", text: "Picasso, Braque, Gris y Léger" },
+        { id: "d", text: "David, Canova, Ingres y Kauffmann" },
+      ],
+      correctOptionId: "a",
+      explanation: "Tate suele limitarlo a Cézanne, Gauguin, Seurat y Van Gogh.",
+      sourceUrl: tate,
+    },
+    {
+      id: "d7q4",
+      prompt: "¿Qué frase de Cézanne cita Tate?",
+      options: [
+        { id: "a", text: "«Quiero rehacer a Poussin a partir de la naturaleza»" },
+        { id: "b", text: "«Odio la pintura razonable»" },
+        { id: "c", text: "«Lo que ves es lo que ves»" },
+        { id: "d", text: "«El romanticismo y el arte moderno son la misma cosa»" },
+      ],
+      correctOptionId: "a",
+      explanation: "Tate cita a Cézanne: quería rehacer a Poussin a partir de la naturaleza.",
+      sourceUrl: tate,
+    },
+    {
+      id: "d7q5",
+      prompt: "¿Con qué nombres liga Tate la base científica de Seurat?",
+      options: [
+        { id: "a", text: "Neoimpresionismo y divisionismo" },
+        { id: "b", text: "Cubismo analítico y sintético" },
+        { id: "c", text: "Tenebrismo y claroscuro" },
+        { id: "d", text: "Automatismo y cadáver exquisito" },
+      ],
+      correctOptionId: "a",
+      explanation: "Tate dice que Seurat puso la luz y el color sobre una base científica: neoimpresionismo o divisionismo.",
+      sourceUrl: tate,
+    },
+    {
+      id: "d7q6",
+      prompt: "Según Tate, ¿quién rechazó pintar del natural?",
+      options: [
+        { id: "a", text: "Paul Gauguin" },
+        { id: "b", text: "Paul Cézanne" },
+        { id: "c", text: "Vincent van Gogh" },
+        { id: "d", text: "Los cuatro por igual" },
+      ],
+      correctOptionId: "a",
+      explanation: "Tate dice que Gauguin rechazó pintar del natural y volvió a un asunto imaginado. Cézanne y Van Gogh siguieron del natural.",
+      sourceUrl: tate,
+    },
+    {
+      id: "d7q7",
+      prompt: "¿Quién pintó esta escena de un parque junto al río?",
+      imageId: "seurat",
+      options: [
+        { id: "a", text: "Georges Seurat" },
+        { id: "b", text: "Vincent van Gogh" },
+        { id: "c", text: "Paul Gauguin" },
+        { id: "d", text: "Claude Monet" },
+      ],
+      correctOptionId: "a",
+      explanation: "El Art Institute atribuye A Sunday on La Grande Jatte — 1884 a Georges Seurat.",
+      sourceUrl: seuratUrl,
+    },
+    {
+      id: "d7q8",
+      prompt: "¿De qué año es este campo de trigo con cipreses?",
+      imageId: "vangogh",
+      options: [
+        { id: "a", text: "1884" },
+        { id: "b", text: "1889" },
+        { id: "c", text: "1893" },
+        { id: "d", text: "1896" },
+      ],
+      correctOptionId: "b",
+      explanation: "El Met fecha Wheat Field with Cypresses, de Vincent van Gogh, en 1889.",
+      sourceUrl: vangoghUrl,
+    },
+    {
+      id: "d7q9",
+      prompt: "¿Quién pintó El cesto de manzanas?",
+      imageId: "cezanne",
+      options: [
+        { id: "a", text: "Paul Cezanne" },
+        { id: "b", text: "Paul Gauguin" },
+        { id: "c", text: "Georges Seurat" },
+        { id: "d", text: "Vincent van Gogh" },
+      ],
+      correctOptionId: "a",
+      explanation: "El Art Institute atribuye The Basket of Apples, hacia 1893, a Paul Cezanne.",
+      sourceUrl: cezanneUrl,
+    },
+  ],
+  sources: [
+    { url: tate, label: "Tate — Post-impressionism" },
+    { url: seuratUrl, label: "Art Institute of Chicago — A Sunday on La Grande Jatte — 1884" },
+    { url: vangoghUrl, label: "The Met — Wheat Field with Cypresses" },
+    { url: cezanneUrl, label: "Art Institute of Chicago — The Basket of Apples" },
+    { url: gauguinUrl, label: "Art Institute of Chicago — No te aha oe riri (Why Are You Angry?)" },
+  ],
+} satisfies DayContent;
+
+export default day;
